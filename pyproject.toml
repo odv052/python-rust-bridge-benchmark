@@ -1,0 +1,20 @@
+[build-system]
+requires = ["maturin>=1.16,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "bridge"
+description = "Micro-benchmarks of the Python <-> Rust (PyO3) boundary"
+requires-python = ">=3.12"
+dynamic = ["version"]
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+dev = ["maturin>=1.16,<2.0", "pytest"]
+
+[tool.maturin]
+module-name = "bridge"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
